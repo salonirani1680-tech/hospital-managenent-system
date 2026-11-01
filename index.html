@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-hospital-user logo-icon"></i>
+            <h2>MediCare <span>Plus</span></h2>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="role-selector">
+            <label for="role-select"><i class="fa-solid fa-user-gear"></i> Select Portal</label>
+            <select id="role-select">
+                <option value="admin">System Admin</option>
+                <option value="doctor">Doctor Portal</option>
+                <option value="patient">Patient Portal</option>
+            </select>
+        </div>
+
+        <nav class="nav-menu">
+            <!-- ADMIN MENU -->
+            <ul id="menu-admin" class="menu-group active-menu">
+                <li><a href="#" class="nav-link active" data-target="admin-dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-target="admin-patients"><i class="fa-solid fa-bed-pulse"></i> Patient Records</a></li>
+                <li><a href="#" class="nav-link" data-target="admin-doctors"><i class="fa-solid fa-user-doctor"></i> Doctors List</a></li>
+                <li><a href="#" class="nav-link" data-target="admin-appointments"><i class="fa-solid fa-calendar-check"></i> All Appointments</a></li>
+            </ul>
+
+            <!-- DOCTOR MENU -->
+            <ul id="menu-doctor" class="menu-group">
+                <li><a href="#" class="nav-link" data-target="doctor-dashboard"><i class="fa-solid fa-stethoscope"></i> My Schedule</a></li>
+                <li><a href="#" class="nav-link" data-target="doctor-patients"><i class="fa-solid fa-hospital-user"></i> My Patients</a></li>
+            </ul>
+
+            <!-- PATIENT MENU -->
+            <ul id="menu-patient" class="menu-group">
+                <li><a href="#" class="nav-link" data-target="patient-dashboard"><i class="fa-solid fa-heart-pulse"></i> Health Summary</a></li>
+                <li><a href="#" class="nav-link" data-target="patient-book"><i class="fa-solid fa-calendar-plus"></i> Book Appointment</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p><i class="fa-solid fa-circle"></i> System Live</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-bar">
+            <h1 id="page-title">Admin Dashboard</h1>
+            <div class="user-badge" id="user-badge">
+                <div class="user-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                <div>
+                    <h4 id="user-name">System Administrator</h4>
+                    <span id="user-role-label">Root Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== 1. ADMIN PANELS ==================== -->
+        <!-- Admin Dashboard -->
+        <section id="admin-dashboard" class="tab-content active">
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h2>Welcome back, Administrator!</h2>
+                    <p>Here is an overview of the hospital activities, doctors on duty, and appointments scheduled for today.</p>
+                </div>
+                <button id="quick-add-btn" class="btn btn-light"><i class="fa-solid fa-plus"></i> Add Patient</button>
+            </div>
+
+            <div class="cards-grid">
+                <div class="stat-card blue">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Patients</h3>
+                        <p id="stat-total-patients">0</p>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="stat-info">
+                        <h3>Active Doctors</h3>
+                        <p id="stat-total-doctors">4</p>
+                    </div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                    <div class="stat-info">
+                        <h3>Appointments</h3>
+                        <p id="stat-total-appts">0</p>
+                    </div>
+                </div>
+                <div class="stat-card purple">
+                    <div class="stat-icon"><i class="fa-solid fa-hospital"></i></div>
+                    <div class="stat-info">
+                        <h3>Rooms Available</h3>
+                        <p>18 / 25</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h3>Recent Appointments</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Disease</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-recent-appts">
+                        <!-- JS Inserted -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Admin Patient Management -->
+        <section id="admin-patients" class="tab-content">
+            <div class="section-header">
+                <h2>Patient Database</h2>
+                <button class="btn btn-primary open-patient-modal"><i class="fa-solid fa-user-plus"></i> Register New Patient</button>
+            </div>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="admin-patient-search" placeholder="Search patient name, age, or disease...">
+            </div>
+            <div class="content-box">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Disease</th>
+                            <th>Assigned Doctor</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-patient-table">
+                        <!-- Dynamic Rows -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Admin Doctors List -->
+        <section id="admin-doctors" class="tab-content">
+            <div class="section-header">
+                <h2>Hospital Doctors Panel</h2>
+            </div>
+            <div class="doctors-grid" id="doctors-cards-container">
+                <!-- JS Inserted -->
+            </div>
+        </section>
+
+        <!-- Admin All Appointments -->
+        <section id="admin-appointments" class="tab-content">
+            <div class="section-header">
+                <h2>All Scheduled Appointments</h2>
+            </div>
+            <div class="content-box">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Appt ID</th>
+                            <th>Patient Name</th>
+                            <th>Assigned Doctor</th>
+                            <th>Condition</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-appointments-table">
+                        <!-- Dynamic Rows -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 2. DOCTOR PANEL ==================== -->
+        <section id="doctor-dashboard" class="tab-content">
+            <div class="hero-banner doctor-theme">
+                <div class="hero-text">
+                    <h2>Dr. Smith's Console</h2>
+                    <p>Manage your daily patient queue, consultations, and diagnosis details.</p>
+                </div>
+            </div>
+            <div class="content-box">
+                <h3>Assigned Patients Today</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Symptom/Disease</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctor-queue-table">
+                        <!-- JS Inserted -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="doctor-patients" class="tab-content">
+            <div class="section-header">
+                <h2>My Medical Records</h2>
+            </div>
+            <div class="content-box">
+                <p>Select a patient from your assigned list to write prescription or review medical history.</p>
+                <div id="doctor-patients-list"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. PATIENT PANEL ==================== -->
+        <section id="patient-dashboard" class="tab-content">
+            <div class="hero-banner patient-theme">
+                <div class="hero-text">
+                    <h2>Patient Self-Service Portal</h2>
+                    <p>View your medical history, active doctor assignments, and book appointments easily.</p>
+                </div>
+            </div>
+            <div class="content-box">
+                <h3>My Current Appointments</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Doctor Assigned</th>
+                            <th>Specialization</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patient-my-appts-table">
+                        <!-- JS Inserted -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="patient-book" class="tab-content">
+            <div class="section-header">
+                <h2>Book an Appointment</h2>
+            </div>
+            <div class="content-box form-container-box">
+                <form id="patient-self-book-form">
+                    <div class="form-group">
+                        <label>Your Full Name</label>
+                        <input type="text" id="self-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group row">
+                        <div>
+                            <label>Age</label>
+                            <input type="number" id="self-age" placeholder="Age" required>
+                        </div>
+                        <div>
+                            <label>Gender</label>
+                            <select id="self-gender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Describe Symptoms / Health Problem</label>
+                        <textarea id="self-disease" rows="3" placeholder="e.g. Fever, Cough, Joint Pain" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Specialist Doctor</label>
+                        <select id="self-doctor">
+                            <option value="Dr. Smith (Cardiologist)">Dr. Smith (Cardiologist)</option>
+                            <option value="Dr. Adams (Neurologist)">Dr. Adams (Neurologist)</option>
+                            <option value="Dr. Baker (Pediatrician)">Dr. Baker (Pediatrician)</option>
+                            <option value="Dr. Clark (General Physician)">Dr. Clark (General Physician)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit Booking Request</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Register Patient Modal (Admin) -->
+    <div id="patient-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2><i class="fa-solid fa-user-plus"></i> Register Patient</h2>
+            <form id="admin-patient-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="p-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group row">
+                    <div>
+                        <label>Age</label>
+                        <input type="number" id="p-age" placeholder="30" required>
+                    </div>
+                    <div>
+                        <label>Gender</label>
+                        <select id="p-gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Disease / Symptom</label>
+                    <input type="text" id="p-disease" placeholder="e.g. High Blood Pressure" required>
+                </div>
+                <div class="form-group">
+                    <label>Assign Doctor</label>
+                    <select id="p-doctor">
+                        <option value="Dr. Smith (Cardiologist)">Dr. Smith (Cardiologist)</option>
+                        <option value="Dr. Adams (Neurologist)">Dr. Adams (Neurologist)</option>
+                        <option value="Dr. Baker (Pediatrician)">Dr. Baker (Pediatrician)</option>
+                        <option value="Dr. Clark (General Physician)">Dr. Clark (General Physician)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Add Patient</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
